@@ -1,0 +1,24 @@
+{
+  "anteprima": true,
+  "url_sito": "https://thebridgemedia.it",
+  "email_redazione": "redazione@thebridgemedia.it",
+  "beehiiv_modulo_id": "f2c2ee3f-41a2-4c13-8c84-8ac94b662a60",
+  "linkedin_url": "https://www.linkedin.com/in/stranosalvatore/",
+  "umami_script": "",
+  "umami_website_id": "",
+  "umami_domini": "thebridgemedia.it,www.thebridgemedia.it",
+  "temi": [
+    "Rischio chimico",
+    "Rischio biologico",
+    "Malattie professionali e INAIL",
+    "Valutazione dei rischi",
+    "Rischi psicosociali e orari",
+    "Ergonomia",
+    "Norme e responsabilità",
+    "Clima e nuovi rischi"
+  ],
+  "feed_beehiiv": "https://rss.beehiiv.com/feeds/RpZfc1eyLo.xml",
+  "rinomina_slug": {
+    "new-post-44b1": "il-virus-e-una-causa-violenta"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "tipo": "Modello Word",
+    "titolo": "Informativa sui rischi dello smart working",
+    "descrizione": "Modello di informativa scritta sui rischi per chi lavora in modalità agile da postazione informatica (art. 3, comma 7-bis, D.Lgs. 81/2008 e art. 22, L. 81/2017): videoterminale, ergonomia, idoneità dei luoghi, rischio in itinere, obblighi del lavoratore e dichiarazione di ricezione. Da adattare alla mansione e al DVR aziendale. Revisione prevista a gennaio 2027.",
+    "file": "Informativa-rischi-smartworking-template.docx",
+    "formato": "Word",
+    "aggiornato": "5 maggio 2026"
+  },
+  {
+    "tipo": "Foglio Excel",
+    "titolo": "Vaccinazioni dell'adulto in Italia: dataset nazionale",
+    "descrizione": "Le vaccinazioni previste per l'adulto, voce per voce: calendario nazionale 2023 integrato con le circolari su influenza 2026-2027, COVID-19 2025/2026 e vaccinazioni del viaggiatore. Per ogni riga destinatari, schedula, regime di offerta, formulazione letterale e atto di riferimento, più le fonti e i controlli di qualità. Livello nazionale; la parte regionale non è inclusa.",
+    "file": "vaccinazioni-adulto-italia-dataset-nazionale.xlsx",
+    "formato": "Excel",
+    "aggiornato": "25 agosto 2026 (consultazione delle fonti)"
+  }
+]

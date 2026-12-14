@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titolo_pagina}}</title>
+<meta name="description" content="{{descrizione}}">
+{{{robots}}}
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Bridge">
+<meta property="og:title" content="{{titolo_pagina}}">
+<meta property="og:description" content="{{descrizione}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{immagine}}">
+<meta name="theme-color" content="#0c231b">
+<link rel="icon" href="/risorse/img/icona.svg" type="image/svg+xml">
+<link rel="preload" href="/risorse/font/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/risorse/font/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/risorse/css/sito.css">
+<script>
+/* Le animazioni partono solo se il browser le sa gestire; se lo script principale
+   non arriva entro 2,5 secondi, tutto resta visibile e fermo. */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  setTimeout(function () { if (!window.tbPronto) document.documentElement.classList.remove("js"); }, 2500);
+}
+</script>
+<script src="/risorse/js/sito.js" defer></script>
+{{{statistiche}}}
+</head>
+<body class="{{classe}}">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="testata-riga">
+    <a class="logo" href="/">The Bridge</a>
+    <nav class="menu" aria-label="Menu principale">
+{{{menu}}}
+    </nav>
+  </div>
+</header>
+<main id="contenuto">
+{{{corpo}}}
+</main>
+{{{iscrizione}}}
+<footer class="piede">
+  <div class="piede-riga">
+    <span><span class="piede-logo">The Bridge</span> · Il ponte tra le figure della sicurezza</span>
+    <span class="piede-link">
+      <a href="/archivio/">Archivio</a>
+      <a href="/materiali/">Materiali</a>
+      <a href="/firme/#scrivi">Scrivi per noi</a>
+      <a href="mailto:{{email}}">Contatti</a>
+      {{{linkedin}}}
+      <a href="/privacy/">Privacy</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

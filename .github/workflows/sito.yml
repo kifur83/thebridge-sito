@@ -1,0 +1,67 @@
+# Costruisce e pubblica il sito di The Bridge su GitHub Pages.
+# Parte: a ogni modifica caricata, ogni ora (per i numeri nuovi di Beehiiv), oppure a mano.
+name: Sito The Bridge
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"   # ogni ora, al minuto 17
+  workflow_dispatch:
+
+permissions:
+  contents: write   # per salvare nel repository i numeri nuovi
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sito
+  cancel-in-progress: false
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Cerca numeri nuovi su Beehiiv
+        run: python3 aggiorna_da_beehiiv.py
+
+      - name: Prepara la pubblicazione
+        id: pagine
+        uses: actions/configure-pages@v5
+
+      - name: Genera il sito
+        run: python3 build.py
+        env:
+          # sottocartella dell'anteprima (vuota quando c'è il dominio thebridgemedia.it)
+          TB_BASE: ${{ steps.pagine.outputs.base_path }}
+
+      - name: Salva i numeri nuovi nel repository
+        run: |
+          if [ -n "$(git status --porcelain contenuti)" ]; then
+            git config user.name "The Bridge (automatico)"
+            git config user.email "redazione@thebridgemedia.it"
+            git add contenuti
+            git commit -m "Numeri nuovi da Beehiiv"
+            git push
+          else
+            echo "Nessun numero nuovo."
+          fi
+
+      - name: Carica il sito
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,19 @@
+<div class="contenitore-stretto pagina-interna">
+  <h1 class="titolo-pagina">Tutti i numeri</h1>
+  <p class="introduzione">Ogni lunedì da {{dal}}. Ogni numero, un tema; le fonti sono in fondo a ciascuno.</p>
+
+  <div class="strumenti-archivio" hidden>
+    <label class="cerca">
+      <span class="etichetta">Cerca</span>
+      <input id="cerca" type="search" placeholder="DVR, amianto, Cassazione…" autocomplete="off">
+    </label>
+{{{filtri}}}
+    <p class="risultati" aria-live="polite"></p>
+  </div>
+
+  <div class="elenco-archivio">
+{{{elenco}}}
+  </div>
+  <p class="nessun-risultato" hidden>Nessun numero corrisponde alla ricerca.</p>
+  <p class="totale-archivio">{{totale}} numeri da {{dal}}</p>
+</div>

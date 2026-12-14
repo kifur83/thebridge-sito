@@ -1,0 +1,8 @@
+Qui vanno i file da scaricare (Word, PDF, Excel).
+Sul sito finiscono all'indirizzo thebridgemedia.it/downloads/<nome del file>,
+lo stesso schema del sito attuale: i link già in giro continuano a funzionare.
+
+Dopo averne messo uno, scrivi il nome esatto del file nel campo "file" di contenuti/materiali.json.
+Per i file nuovi usa nomi senza spazi e senza accenti, per esempio: modulo-esempio.docx.
+Per i file già pubblicati sul sito attuale tieni il nome identico.
+Questo LEGGIMI non viene pubblicato.

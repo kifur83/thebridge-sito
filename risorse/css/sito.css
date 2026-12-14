@@ -1,0 +1,284 @@
+/* =========================================================
+   The Bridge · foglio di stile del sito
+   Palette approvata (passaggio di consegne, 12/12/2026)
+   ========================================================= */
+
+/* ---------- caratteri ospitati sul sito (niente Google Fonts) ---------- */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(/risorse/font/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;font-display:swap;src:url(/risorse/font/playfair-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(/risorse/font/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;font-display:swap;src:url(/risorse/font/playfair-display-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(/risorse/font/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(/risorse/font/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/risorse/font/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:600;font-display:swap;src:url(/risorse/font/source-serif-4-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/risorse/font/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/risorse/font/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/risorse/font/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --verde-testata:#0c231b;   /* uguale al fondo dell'illustrazione */
+  --verde:#18271F;           /* verde brand */
+  --oro:#D4AF5A;             /* solo su fondo verde */
+  --crema:#F3EEE2;
+  --crema-scura:#ebe4d4;
+  --carta:#faf7f0;
+  --ocra:#7a5a14;            /* etichette su crema: l'oro su crema non si legge */
+  --testo:#1a1f1c;
+  --testo-2:#3a403c;
+  --grigio:#4a514c;
+  --linea:#d9cfbb;
+  --titoli:"Playfair Display",Georgia,serif;
+  --corpo:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --largo:1200px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--testo);font-family:var(--corpo);font-size:18px;line-height:1.6}
+img{max-width:100%;height:auto}
+a{color:var(--ocra)}
+a:hover{color:var(--verde)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.salta{position:absolute;left:-9999px;top:0;background:var(--oro);color:var(--verde-testata);padding:10px 16px;z-index:10}
+.salta:focus{left:12px;top:12px}
+
+/* ---------- pezzi ricorrenti ---------- */
+.contenitore{max-width:var(--largo);margin:0 auto;padding-left:28px;padding-right:28px}
+.contenitore-stretto{max-width:900px;margin:0 auto;padding-left:24px;padding-right:24px}
+.etichetta{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ocra);margin-bottom:8px}
+.etichetta a{color:inherit;text-decoration:none}
+.etichetta-oro{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--oro)}
+.titolo-sezione{font-family:var(--titoli);font-weight:700;font-size:36px;line-height:1.15;color:var(--verde);margin:0 0 18px}
+.titolo-sezione.piccolo{font-size:32px;margin-bottom:10px}
+.titolo-pagina{font-family:var(--titoli);font-weight:900;font-size:clamp(38px,5.5vw,56px);line-height:1.08;color:var(--verde);margin:0 0 14px}
+.introduzione{font-size:19px;line-height:1.6;color:var(--testo-2);margin:0 0 36px;max-width:68ch}
+.link-mono{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.oro{color:var(--oro)} .oro:hover{color:var(--crema)}
+.bottone-contorno{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--verde);border:1px solid var(--verde);padding:14px 20px;text-decoration:none;display:inline-block}
+.bottone-contorno:hover{background:var(--verde);color:var(--crema)}
+.nota-anteprima{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:#9a3a1a;border:1px dashed #9a3a1a;padding:8px 10px;margin:4px 0 0}
+.pagina-interna{padding-top:56px;padding-bottom:72px}
+
+/* ---------- testata ---------- */
+.testata{background:var(--verde-testata);color:var(--crema)}
+.testata-riga{max-width:var(--largo);margin:0 auto;padding:20px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;border-bottom:1px solid rgba(212,175,90,.35)}
+.logo{font-family:var(--titoli);font-weight:900;font-size:30px;color:var(--oro);text-decoration:none;line-height:1}
+.logo:hover{color:var(--crema)}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.menu a{color:var(--crema);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.menu a:hover,.menu a[aria-current]{border-bottom-color:var(--oro)}
+.menu a.menu-iscriviti{color:var(--oro);border:1px solid var(--oro);padding:10px 16px}
+.menu a.menu-iscriviti:hover{background:var(--oro);color:var(--verde-testata)}
+
+/* ---------- home: eroe con il ponte ---------- */
+.eroe{background:var(--verde-testata);color:var(--crema);overflow:hidden}
+.eroe-testo{max-width:var(--largo);margin:0 auto;padding:56px 28px 0;display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end}
+.eroe-titolo{flex:999 1 560px;font-family:var(--titoli);font-weight:900;font-size:clamp(44px,6.4vw,84px);line-height:1.02;margin:0;color:var(--crema)}
+.eroe-titolo em{font-style:italic;font-weight:700;color:var(--oro)}
+.eroe-sintesi{flex:1 1 300px;font-size:18px;line-height:1.6;margin:0;padding:20px 22px;border:1px solid rgba(212,175,90,.6);color:#e6dfcf}
+.eroe-immagine{display:block;width:100%;max-width:1600px;margin:8px auto 0;
+  /* bordi sfumati su tutti e quattro i lati, così l'immagine si fonde con la testata */
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* ---------- home: norma, rischio, azione ---------- */
+.metodo{background:var(--verde);color:var(--crema);border-top:1px solid rgba(212,175,90,.4)}
+.metodo-riga{max-width:var(--largo);margin:0 auto;display:flex;flex-wrap:wrap}
+.metodo-voce{flex:1 1 280px;padding:26px 28px;border-right:1px solid rgba(212,175,90,.3)}
+.metodo-voce:last-child{border-right:0}
+.metodo-voce p{font-size:17px;line-height:1.55;margin:8px 0 0}
+
+/* ---------- home: ultimi numeri e iscrizione ---------- */
+.home-numeri{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:40px}
+.home-numeri .ultimi{flex:999 1 600px;min-width:0}
+.home-numeri > div:last-child{flex:1 1 320px;align-self:flex-start}
+.tabella-scorre{overflow-x:auto}
+.tabella-numeri{width:100%;border-collapse:collapse;font-size:18px}
+.tabella-numeri th{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-align:left;color:var(--grigio);font-weight:500;padding:8px 12px;border-bottom:2px solid var(--verde)}
+.tabella-numeri th:first-child,.tabella-numeri td:first-child{padding-left:0}
+.tabella-numeri th:last-child,.tabella-numeri td:last-child{padding-right:0}
+.tabella-numeri td{padding:14px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabella-numeri tr:last-child td{border-bottom:0}
+.tabella-numeri a{color:var(--verde);text-decoration:none}
+.tabella-numeri a:hover{color:var(--ocra);text-decoration:underline}
+.cella-n{font-family:var(--mono);color:var(--ocra)}
+.cella-data{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.cella-firma{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--grigio)}
+
+/* ---------- modulo di iscrizione ---------- */
+.iscrizione-modulo{background:var(--verde);color:var(--crema);padding:30px 28px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--oro)}
+.iscrizione-titolo{font-family:var(--titoli);font-size:28px;font-weight:700;line-height:1.2}
+.iscrizione-testo{font-size:16px;line-height:1.5;color:#d9d2c2;margin:0}
+.iscrizione-modulo input{font:inherit;font-size:17px;padding:13px;min-height:48px;border:1px solid var(--oro);background:var(--crema);color:var(--testo);width:100%}
+.iscrizione-modulo button{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;min-height:48px;background:var(--oro);color:var(--verde-testata);border:0;cursor:pointer}
+.iscrizione-modulo button:hover{background:var(--crema)}
+.iscrizione-modulo button[disabled]{opacity:.6;cursor:not-allowed}
+.iscrizione-modulo .nota-anteprima{color:#f0c9a8;border-color:#f0c9a8}
+.iscrizione-beehiiv{min-height:220px}
+.iscrizione-beehiiv iframe{width:100%!important;max-width:100%;border:0}
+.iscrizione-fascia{background:var(--verde);border-top:1px solid rgba(212,175,90,.4)}
+.iscrizione-fascia .iscrizione-modulo{max-width:620px;margin:0 auto;border-top:0;padding:48px 28px}
+
+/* ---------- home: studi e firme ---------- */
+.fascia-studi{background:var(--crema-scura);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.fascia-studi-riga{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.fascia-studi-testo{flex:1 1 520px}
+.fascia-studi-testo p{font-size:17px;margin:0;color:var(--testo-2)}
+.home-firme{padding-top:56px;padding-bottom:64px}
+.due-colonne{display:flex;flex-wrap:wrap;gap:24px}
+.scheda-firma-breve{flex:1 1 420px;display:flex;gap:22px;align-items:flex-start;border:1px solid var(--linea);background:var(--carta);padding:24px;color:inherit;text-decoration:none}
+.scheda-firma-breve:hover{border-color:var(--ocra);color:inherit}
+.scheda-firma-breve p,.scheda-firma p{font-size:16px;line-height:1.55;margin:0;color:var(--testo-2)}
+.scheda-firma-breve img{flex:0 0 120px;width:120px;aspect-ratio:4/5;object-fit:cover;display:block}
+.foto-vuota{flex:0 0 120px;width:120px;aspect-ratio:4/5;background:#e3dccd;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--grigio)}
+.nome-firma{font-family:var(--titoli);font-size:26px;font-weight:700;color:var(--verde);margin:6px 0 8px;line-height:1.2}
+.riquadro-scrivi{flex:1 1 420px;background:var(--verde);color:var(--crema);padding:24px;border-left:4px solid var(--oro)}
+.riquadro-scrivi .nome-firma{color:var(--crema)}
+.riquadro-scrivi p{font-size:16px;line-height:1.55;margin:0 0 14px;color:#e0d9c9}
+.riquadro-scrivi .link-mono{margin-top:0}
+
+/* ---------- archivio ---------- */
+.strumenti-archivio{margin-bottom:36px}
+.cerca{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:16px}
+.cerca .etichetta{margin:0}
+.cerca input{flex:1 1 260px;font:inherit;font-size:17px;padding:12px;min-height:48px;border:1px solid #b9ad99;background:#fff;color:var(--testo)}
+.filtri{display:flex;flex-wrap:wrap;gap:8px}
+.filtro{font-family:var(--corpo);font-size:15px;min-height:44px;padding:8px 14px;border:1px solid #b9ad99;background:transparent;color:var(--testo);cursor:pointer}
+.filtro .conta{font-family:var(--mono);font-size:12px;color:var(--grigio);margin-left:4px}
+.filtro[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--crema)}
+.filtro[aria-pressed="true"] .conta{color:var(--oro)}
+.filtro:disabled{opacity:.45;cursor:default}
+.risultati{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--grigio);margin:14px 0 0}
+.mese{margin-bottom:28px}
+.etichetta-mese{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--grigio);border-bottom:2px solid var(--verde);padding-bottom:8px;margin:0 0 4px}
+.voce{padding:22px 0;border-bottom:1px solid var(--linea)}
+.voce-meta{font-family:var(--mono);font-size:13px;color:var(--ocra);margin-bottom:8px}
+.tema{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--ocra);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.voce-titolo{font-family:var(--titoli);font-weight:700;font-size:26px;line-height:1.28;margin:0 0 10px}
+.voce-titolo a{color:var(--verde);text-decoration:none}
+.voce-titolo a:hover{color:var(--ocra);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.voce-estratto{font-size:17px;line-height:1.6;margin:0 0 8px;color:var(--testo-2)}
+.voce-firma{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--grigio);margin:0}
+.nessun-risultato{font-size:18px;color:var(--testo-2);padding:24px 0}
+.totale-archivio{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--grigio);margin-top:36px}
+
+/* ---------- singolo numero: la pagina più letta ---------- */
+.articolo{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.articolo-titolo{font-family:var(--titoli);font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.1;color:var(--verde);margin:6px 0 16px}
+.sottotitolo{font-family:var(--corpo);font-style:italic;font-size:21px;line-height:1.5;color:var(--testo-2);margin:0 0 20px}
+.articolo-firma{font-family:var(--mono);font-size:13px;letter-spacing:.5px;color:var(--grigio);margin:0;padding-bottom:24px;border-bottom:1px solid var(--linea)}
+.articolo-firma strong{font-weight:600;color:var(--testo)}
+.avviso-esempio{font-family:var(--mono);font-size:12px;color:#9a3a1a;border:1px dashed #9a3a1a;padding:8px 10px;margin:0 0 24px}
+.articolo-testo{font-size:19.5px;line-height:1.7;max-width:68ch;padding-top:12px}
+.articolo-testo p{margin:0 0 1.1em}
+.articolo-testo h2{font-family:var(--titoli);font-weight:700;font-size:28px;line-height:1.25;color:var(--verde);margin:1.8em 0 .6em}
+.articolo-testo h2.maiuscolo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:1.5px;line-height:1.5;color:var(--ocra);margin:2.2em 0 .7em}
+.articolo-testo hr{border:0;border-top:1px solid var(--linea);margin:2em 0}
+.articolo-testo h3{font-family:var(--titoli);font-weight:700;font-size:23px;color:var(--verde);margin:1.5em 0 .5em}
+.articolo-testo a{color:var(--verde);text-decoration-color:var(--ocra);text-underline-offset:3px;overflow-wrap:anywhere}
+.articolo-testo a:hover{color:var(--ocra)}
+.articolo-testo ul,.articolo-testo ol{padding-left:1.3em;margin:0 0 1.1em}
+.articolo-testo li{margin-bottom:.4em}
+.articolo-testo blockquote{margin:1.4em 0;padding:4px 0 4px 22px;border-left:3px solid var(--ocra);font-style:italic;color:var(--testo-2)}
+.articolo-testo img{display:block;margin:1.4em auto}
+.articolo-testo table{border-collapse:collapse;width:100%;font-size:16px;margin:1.4em 0;display:block;overflow-x:auto}
+.articolo-testo th,.articolo-testo td{border-bottom:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}
+.articolo-testo th{font-family:var(--mono);font-size:12px;letter-spacing:.5px;border-bottom:2px solid var(--verde)}
+.articolo-testo .titolo-fonti{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ocra);border-top:2px solid var(--verde);padding-top:18px;margin-top:2.4em}
+.articolo-testo .fonti{font-size:15.5px;line-height:1.55;color:var(--testo-2);padding-left:1.4em}
+.articolo-testo .fonti li{margin-bottom:.9em}
+.nav-numeri{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--linea)}
+.nav-numeri a{flex:1 1 280px;display:block;padding:18px 20px;border:1px solid var(--linea);background:var(--carta);color:var(--verde);text-decoration:none;font-family:var(--titoli);font-weight:700;font-size:19px;line-height:1.3}
+.nav-numeri a:hover{border-color:var(--ocra)}
+.nav-numeri span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ocra);margin-bottom:6px}
+.nav-succ{text-align:right}
+
+/* ---------- studi e firme (pagine) ---------- */
+.elenco-studi{display:grid;gap:24px}
+.scheda-studio{border:1px solid var(--linea);background:var(--carta);padding:28px;border-top:4px solid var(--verde)}
+.scheda-studio-titolo{font-family:var(--titoli);font-weight:700;font-size:26px;line-height:1.25;color:var(--verde);margin:0 0 8px}
+.scheda-studio-dove{font-family:var(--mono);font-size:13px;color:var(--grigio);margin:0 0 12px}
+.scheda-studio p{font-size:17px;margin:0 0 12px}
+.link-studio{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.da-completare{outline:2px dashed #9a3a1a;outline-offset:4px}
+.scheda-firma{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;border:1px solid var(--linea);background:var(--carta);padding:28px;margin-bottom:32px}
+.scheda-firma img,.scheda-firma .foto-vuota{flex:0 0 160px;width:160px;aspect-ratio:4/5;object-fit:cover}
+.scheda-firma > div:last-child{flex:1 1 300px}
+.riquadro-scrivi.grande{padding:32px;scroll-margin-top:24px}
+.riquadro-scrivi.grande .nome-firma{font-size:32px}
+.regole{margin:0 0 18px;padding-left:1.2em;color:#e0d9c9;font-size:17px}
+.regole li{margin-bottom:6px}
+.testo-lungo h2{font-family:var(--titoli);font-size:26px;color:var(--verde);margin:1.6em 0 .5em}
+.testo-lungo p,.testo-lungo li{max-width:68ch}
+
+/* ---------- materiali da scaricare ---------- */
+.bottoni-studi{display:flex;flex-wrap:wrap;gap:12px}
+.scheda-materiale{border-top-color:var(--ocra)}
+.riga-scarica{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}
+.riga-scarica .scheda-studio-dove{margin:0}
+.bottone-scarica{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:var(--verde);color:var(--crema);padding:12px 20px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bottone-scarica:hover{background:var(--ocra);color:var(--crema)}
+.in-arrivo{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grigio);border:1px dashed var(--grigio);padding:10px 14px}
+.nota-studi{margin-top:36px;font-size:17px}
+
+/* ---------- piede ---------- */
+.piede{background:var(--verde-testata);color:#cfc8b8}
+.piede-riga{max-width:var(--largo);margin:0 auto;padding:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.piede-logo{font-family:var(--titoli);font-size:18px;text-transform:none;letter-spacing:0;color:var(--oro)}
+.piede-link{display:flex;flex-wrap:wrap;gap:12px 22px}
+.piede a{color:#cfc8b8}
+.piede a:hover{color:var(--oro)}
+
+/* ---------- telefono ---------- */
+@media (max-width:700px){
+  body{font-size:17px}
+  .testata-riga{padding:16px 20px}
+  .logo{font-size:26px}
+  .menu{gap:8px 18px;font-size:12px;letter-spacing:1px}
+  .menu a.menu-iscriviti{padding:8px 12px}
+  .contenitore{padding-left:20px;padding-right:20px}
+  .eroe-testo{padding:36px 20px 0}
+  /* telefono: versione verticale 4:5 dell'illustrazione; la fascia vuota in alto si fonde con la testata */
+  .eroe-immagine{width:100%;height:auto;margin-top:0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 92%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 92%,transparent 100%)}
+  .scheda-firma-breve{gap:16px;padding:18px}
+  .scheda-firma-breve .foto-vuota,.scheda-firma-breve img{flex-basis:84px;width:84px}
+  .nome-firma{font-size:23px}
+  .metodo-voce{border-right:0;border-bottom:1px solid rgba(212,175,90,.3)}
+  .titolo-sezione{font-size:30px}
+  .tabella-numeri{font-size:17px}
+  .tabella-numeri thead{display:none}
+  .tabella-numeri tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  .tabella-numeri tr:last-child{border-bottom:0}
+  .tabella-numeri td{padding:0;border:0}
+  .tabella-numeri td:nth-child(3){grid-column:1 / -1;order:3}
+  .tabella-numeri .cella-firma{display:none}
+  .articolo{padding-top:40px}
+  .articolo-testo{font-size:18.5px}
+  .voce-titolo{font-size:23px}
+}
+
+/* =========================================================
+   Animazioni
+   Regole: brevi, una volta sola; con "riduci movimento" tutto resta fermo;
+   senza JavaScript il testo è comunque visibile (la classe .js la mette lo script).
+   ========================================================= */
+@keyframes tbScopri{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tbDissolvi{from{opacity:0}to{opacity:1}}
+.eroe-immagine{animation:tbScopri 2s cubic-bezier(.6,.05,.25,1) .3s both}
+.eroe-titolo,.eroe-sintesi{animation:tbDissolvi 1s ease-out both}
+.eroe-sintesi{animation-delay:.4s}
+
+.js .rivela{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out,transform .8s ease-out}
+.js .rivela.visibile{opacity:1;transform:none}
+.js .ritardo-2{transition-delay:.18s}
+.js .ritardo-3{transition-delay:.36s}
+
+@media (prefers-reduced-motion:reduce){
+  .eroe-immagine,.eroe-titolo,.eroe-sintesi{animation:none}
+  .js .rivela{opacity:1;transform:none;transition:none}
+}
