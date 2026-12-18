@@ -6,3 +6,6 @@ Dopo averne messo uno, scrivi il nome esatto del file nel campo "file" di conten
 Per i file nuovi usa nomi senza spazi e senza accenti, per esempio: modulo-esempio.docx.
 Per i file già pubblicati sul sito attuale tieni il nome identico.
 Questo LEGGIMI non viene pubblicato.
+
+vaccini_adulto_italia_fase2_nazionale.xlsx e' il nome con cui l'Excel vaccinazioni era pubblicato sul sito vecchio:
+stesso contenuto di vaccinazioni-adulto-italia-dataset-nazionale.xlsx. Non cancellarlo, serve ai link gia' in giro.
