@@ -4,8 +4,8 @@
   "email_redazione": "redazione@thebridgemedia.it",
   "beehiiv_modulo_id": "f2c2ee3f-41a2-4c13-8c84-8ac94b662a60",
   "linkedin_url": "https://www.linkedin.com/in/stranosalvatore/",
-  "umami_script": "",
-  "umami_website_id": "",
+  "umami_script": "https://cloud.umami.is/script.js",
+  "umami_website_id": "1a4796de-d831-4c5e-9238-59ef24f4e323",
   "umami_domini": "thebridgemedia.it,www.thebridgemedia.it",
   "temi": [
     "Rischio chimico",
