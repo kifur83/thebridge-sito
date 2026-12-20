@@ -18,6 +18,9 @@
     "Clima e nuovi rischi"
   ],
   "feed_beehiiv": "https://rss.beehiiv.com/feeds/RpZfc1eyLo.xml",
+  "feed_podcast": "https://rss.beehiiv.com/podcasts/01a28a5e-5eeb-7cea-9bd1-b21558282ae6.xml",
+  "podcast_spotify": "https://open.spotify.com/show/4wb7bITYqCkWvJbmKcrUT4",
+  "podcast_apple": "https://podcasts.apple.com/it/podcast/id6849549629",
   "rinomina_slug": {
     "new-post-44b1": "il-virus-e-una-causa-violenta"
   }

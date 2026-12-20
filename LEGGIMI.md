@@ -24,6 +24,7 @@ Non serve installare niente: il programma usa solo Python standard.
 | `.github/workflows/sito.yml` | Le istruzioni per GitHub: aggiorna e pubblica il sito | No |
 | `impostazioni.json` | Anteprima sì/no, email della redazione, link a Beehiiv e LinkedIn | Sì |
 | `contenuti/numeri/` | Un file per numero della newsletter | Lo riempie l'importazione (fase 2) |
+| `contenuti/podcast.json` | Gli episodi del podcast (titolo, data, durata, indirizzo dell'mp3 su Beehiiv), letti dal feed del podcast | No: lo riscrive `aggiorna_da_beehiiv.py` |
 | `contenuti/temi.csv` | Il tema di ogni numero (si apre con Excel) | Sì, i temi li assegni tu |
 | `contenuti/studi.json` | La pagina Studi e dati | Sì |
 | `contenuti/firme.json` | Le schede delle firme | Sì |
@@ -62,3 +63,15 @@ conviene correggerlo nel file del numero in `contenuti/numeri/`.
 Per provare a mano, senza scrivere nulla:
 
     python3 aggiorna_da_beehiiv.py prova
+
+## Podcast (dal 19/12/2026)
+
+`aggiorna_da_beehiiv.py` legge anche il feed del podcast (`impostazioni.json` → `feed_podcast`) e riscrive
+`contenuti/podcast.json`. Ogni episodio di The Bridge si aggancia al suo numero grazie al link
+`thebridgemedia.it/numeri/<slug>/` messo nel campo "Website" dell'episodio su Beehiiv: senza quel link
+l'episodio compare solo nella pagina /podcast/. Gli mp3 restano su Beehiiv, mai nel repository.
+
+Nella pagina di ogni numero compare il riquadro "Ascolta questo numero"; la pagina /podcast/ elenca tutti
+gli episodi (anche Il Referto) con il credito della sigla. I pulsanti "Segui su ..." usano
+`podcast_spotify` e `podcast_apple` in `impostazioni.json` (Apple da inserire appena approvato).
+In Umami gli eventi sono "ascolta" (play premuto, con il nome dell'episodio) e "segui-podcast".

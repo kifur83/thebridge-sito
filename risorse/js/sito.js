@@ -1,6 +1,7 @@
 /* The Bridge · script del sito
    1) fa comparire i blocchi mentre si scorre (una volta sola)
-   2) ricerca e filtro per tema nell'archivio */
+   2) lettori audio del podcast
+   3) ricerca e filtro per tema nell'archivio */
 (function () {
   "use strict";
   window.tbPronto = true;
@@ -21,7 +22,20 @@
     blocchi.forEach(function (b) { b.classList.add("visibile"); });
   }
 
-  // --- 2. archivio
+  // --- 2. podcast: un solo lettore alla volta; conta gli ascolti in Umami (una volta per episodio)
+  var lettori = document.querySelectorAll("audio[data-episodio]");
+  lettori.forEach(function (a) {
+    var contato = false;
+    a.addEventListener("play", function () {
+      lettori.forEach(function (altro) { if (altro !== a) altro.pause(); });
+      if (!contato && window.umami && typeof window.umami.track === "function") {
+        window.umami.track("ascolta", { episodio: a.getAttribute("data-episodio") });
+        contato = true;
+      }
+    });
+  });
+
+  // --- 3. archivio
   var strumenti = document.querySelector(".strumenti-archivio");
   if (!strumenti) return;
   strumenti.hidden = false; // senza JavaScript i controlli restano nascosti e l'elenco è completo

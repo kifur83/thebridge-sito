@@ -224,6 +224,20 @@ a:hover{color:var(--verde)}
 .in-arrivo{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grigio);border:1px dashed var(--grigio);padding:10px 14px}
 .nota-studi{margin-top:36px;font-size:17px}
 
+/* ---------- podcast ---------- */
+.ascolta{margin:24px 0 8px;padding:18px 20px;background:var(--carta);border:1px solid var(--linea);border-left:4px solid var(--verde)}
+.ascolta .etichetta{margin-bottom:10px}
+.ascolta audio,.episodio audio{display:block;width:100%;height:44px}
+.ascolta-nota{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--grigio);margin:10px 0 0}
+.ascolta-nota a{color:var(--ocra)}
+.bottoni-podcast{margin-bottom:14px}
+.nota-podcast{font-size:16px;color:var(--testo-2);margin:0 0 36px}
+.elenco-episodi{display:grid;gap:20px}
+.episodio{border:1px solid var(--linea);background:var(--carta);padding:22px 24px;border-top:4px solid var(--verde)}
+.episodio-titolo{font-family:var(--titoli);font-weight:700;font-size:24px;line-height:1.28;color:var(--verde);margin:0 0 14px}
+.episodio-link{font-family:var(--mono);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:12px 0 0}
+.credito-musica{font-size:14px;line-height:1.5;color:var(--grigio);margin-top:28px;overflow-wrap:anywhere}
+
 /* ---------- piede ---------- */
 .piede{background:var(--verde-testata);color:#cfc8b8}
 .piede-riga{max-width:var(--largo);margin:0 auto;padding:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase}

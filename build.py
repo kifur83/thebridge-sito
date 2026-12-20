@@ -176,6 +176,47 @@ def carica_numeri():
     return grezzi
 
 
+def carica_podcast():
+    """Episodi del podcast (contenuti/podcast.json, scritto da aggiorna_da_beehiiv.py).
+    Gli mp3 restano sui server di Beehiiv: qui ci sono solo i loro indirizzi."""
+    file = CONTENUTI / "podcast.json"
+    if not file.exists():
+        segnala("Podcast: manca contenuti/podcast.json (lo crea python3 aggiorna_da_beehiiv.py)")
+        return []
+    episodi = json.loads(file.read_text(encoding="utf-8"))
+    for e in episodi:
+        e["data_obj"] = datetime.date.fromisoformat(e["data"])
+    return episodi
+
+
+def durata_leggibile(secondi):
+    return f"{max(1, round(secondi / 60))} min" if secondi else ""
+
+
+def lettore_audio(ep):
+    """Lettore audio semplice. preload="none": il browser non contatta Beehiiv
+    finché chi legge non preme play."""
+    nome = ep["slug"] or ep["titolo"][:60]
+    return (f'<audio controls preload="none" src="{html.escape(ep["mp3"])}" '
+            f'data-episodio="{html.escape(nome)}">'
+            f'<a href="{html.escape(ep["mp3"])}">Scarica l\'audio (mp3)</a></audio>')
+
+
+def link_app_podcast(imp, classe="bottone-contorno"):
+    """Pulsanti "Segui su ..." per le app di podcast indicate in impostazioni.json."""
+    app = [("Spotify", imp.get("podcast_spotify", "").strip()),
+           ("Apple Podcasts", imp.get("podcast_apple", "").strip())]
+    out = []
+    for nome, url in app:
+        if url:
+            out.append(f'<a class="{classe}" href="{html.escape(url)}" rel="noopener" '
+                       f'data-umami-event="segui-podcast" data-umami-event-app="{html.escape(nome)}">'
+                       f'Segui su {nome}</a>')
+    if not imp.get("podcast_apple", "").strip():
+        segnala("Podcast: link di Apple Podcasts da inserire in impostazioni.json → podcast_apple")
+    return out
+
+
 def iniziali_firma(nome):
     parti = nome.split()
     return f"{parti[0][0]}. {' '.join(parti[1:])}" if len(parti) > 1 else nome
@@ -185,6 +226,7 @@ def iniziali_firma(nome):
 
 VOCI_MENU = [
     ("Numeri", "/archivio/", "archivio"),
+    ("Podcast", "/podcast/", "podcast"),
     ("Studi e dati", "/studi/", "studi"),
     ("Materiali", "/materiali/", "materiali"),
     ("Le firme", "/firme/", "firme"),
@@ -356,7 +398,21 @@ def costruisci_archivio(imp, numeri):
     ))
 
 
-def costruisci_numeri(imp, numeri):
+def blocco_ascolto(imp, ep, autore):
+    spotify = imp.get("podcast_spotify", "").strip()
+    segui = (f'<a href="{html.escape(spotify)}" rel="noopener" data-umami-event="segui-podcast" '
+             f'data-umami-event-app="Spotify">Segui il podcast su Spotify</a> · ') if spotify else ""
+    durata = durata_leggibile(ep["durata"])
+    return (f'<section class="ascolta" aria-label="Ascolta questo numero">\n'
+            f'  <div class="etichetta">Ascolta questo numero{" · " + durata if durata else ""}</div>\n'
+            f'  {lettore_audio(ep)}\n'
+            f'  <p class="ascolta-nota">Voce sintetica, testo di {html.escape(autore)}. '
+            f'{segui}<a href="/podcast/">Tutti gli episodi</a></p>\n'
+            f'</section>')
+
+
+def costruisci_numeri(imp, numeri, episodi):
+    per_slug = {e["slug"]: e for e in episodi if e.get("slug")}
     for i, d in enumerate(numeri):
         piu_recente = numeri[i - 1] if i > 0 else None
         precedente = numeri[i + 1] if i + 1 < len(numeri) else None
@@ -383,12 +439,48 @@ def costruisci_numeri(imp, numeri):
             data_iso=d["data"],
             testo=d.get("html", ""),
             navigazione="\n".join(nav),
+            ascolto=blocco_ascolto(imp, per_slug[d["slug"]], d["autore"]) if d["slug"] in per_slug else "",
         )
         scrivi(f"numeri/{d['slug']}/index.html", pagina(
             imp, titolo=d["titolo"], percorso=f"/numeri/{d['slug']}/", sezione="archivio",
             corpo=corpo, classe="pagina-numero",
             descrizione=d["sottotitolo"] or d["estratto"],
         ))
+
+
+def costruisci_podcast(imp, episodi, numeri):
+    if not episodi:
+        return
+    titoli_sito = {d["slug"]: d["titolo"] for d in numeri}
+    schede = []
+    for e in episodi:
+        if e.get("slug") and e["slug"] in titoli_sito:
+            leggi = f'<a href="/numeri/{html.escape(e["slug"])}/">Leggi il numero, con le fonti</a>'
+        elif e.get("link"):
+            leggi = f'<a href="{html.escape(e["link"])}" rel="noopener">Leggi su LinkedIn</a>' \
+                if "linkedin.com" in e["link"] else f'<a href="{html.escape(e["link"])}" rel="noopener">Leggi il testo</a>'
+        else:
+            leggi = ""
+        meta = " · ".join(x for x in [e["serie"], data_lunga(e["data_obj"]).capitalize(),
+                                       durata_leggibile(e["durata"])] if x)
+        schede.append(
+            f'<article class="episodio">\n'
+            f'  <div class="etichetta">{html.escape(meta)}</div>\n'
+            f'  <h2 class="episodio-titolo">{html.escape(e["titolo"])}</h2>\n'
+            f'  {lettore_audio(e)}\n'
+            f'  <p class="episodio-link">{leggi}</p>\n'
+            f'</article>')
+    app = link_app_podcast(imp)
+    app.append(f'<a class="bottone-contorno" href="{html.escape(imp.get("feed_podcast", ""))}" '
+               f'rel="noopener">Feed RSS per le altre app</a>')
+    corpo = modello("podcast.html", app="\n    ".join(app), episodi="\n".join(schede),
+                    totale=len(episodi))
+    scrivi("podcast/index.html", pagina(
+        imp, titolo="Il podcast", percorso="/podcast/", sezione="podcast", corpo=corpo,
+        classe="pagina-podcast",
+        descrizione="The Bridge da ascoltare: ogni numero letto da una voce sintetica, "
+                    "più Il Referto. Su Spotify, Apple Podcasts e qui sul sito.",
+    ))
 
 
 def costruisci_studi(imp):
@@ -518,7 +610,7 @@ def costruisci_extra(imp, numeri):
     else:
         scrivi("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {imp['url_sito'].rstrip('/')}/sitemap.xml\n")
     base = imp["url_sito"].rstrip("/")
-    indirizzi = ["/", "/archivio/", "/studi/", "/materiali/", "/firme/", "/privacy/"]
+    indirizzi = ["/", "/archivio/", "/podcast/", "/studi/", "/materiali/", "/firme/", "/privacy/"]
     indirizzi += [f"/numeri/{d['slug']}/" for d in numeri]
     voci = "\n".join(f"  <url><loc>{base}{u}</loc></url>" for u in indirizzi)
     scrivi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -556,9 +648,11 @@ def costruisci():
     if DOWNLOADS.exists():
         shutil.copytree(DOWNLOADS, USCITA / "downloads", ignore=shutil.ignore_patterns("LEGGIMI.txt"))
     numeri = carica_numeri()
+    episodi = carica_podcast()
     costruisci_home(imp, numeri)
     costruisci_archivio(imp, numeri)
-    costruisci_numeri(imp, numeri)
+    costruisci_numeri(imp, numeri, episodi)
+    costruisci_podcast(imp, episodi, numeri)
     costruisci_studi(imp)
     costruisci_materiali(imp)
     costruisci_firme(imp)
