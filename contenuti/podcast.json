@@ -1,6 +1,17 @@
 [
   {
     "serie": "Il Referto",
+    "titolo": "La bandierina",
+    "titolo_completo": "Il Referto · La bandierina (22 dicembre 2026)",
+    "data": "2026-12-22",
+    "durata": 480,
+    "mp3": "https://podcasts.beehiiv.com/83997198-be73-484d-9731-5b87cf129dc7/01a28a5e-5eeb-7cea-9bd1-b21558282ae6/01a29cf1-99b1-7962-853e-fec0ce539e25/01a29cf1-9c0c-7091-9915-247fbeded7dc.mp3",
+    "byte": 7789883,
+    "slug": "",
+    "link": "https://www.linkedin.com/pulse/la-bandierina-salvatore-strano-7by8e"
+  },
+  {
+    "serie": "Il Referto",
     "titolo": "L'avvocato Lattuga",
     "titolo_completo": "Il Referto · L'avvocato Lattuga (14 dicembre 2026)",
     "data": "2026-12-14",
